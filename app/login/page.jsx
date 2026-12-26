@@ -1,12 +1,18 @@
 'use client';
-import { useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { authClient } from '@/lib/client';
 
-export default function Login() {
-  const [isNew, setNew] = useState(false);
+function LoginForm() {
+  const params = useSearchParams();
+  const [isNew, setNew] = useState(params.get('mode') === 'register');
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (params.get('mode') === 'register') setNew(true);
+  }, [params]);
 
   async function submit(e) {
     e.preventDefault();
@@ -101,5 +107,13 @@ export default function Login() {
         </div>
       </form>
     </div>
+  );
+}
+
+export default function Login() {
+  return (
+    <Suspense fallback={<div className="wrap py-16 text-center text-ink/70">Loading…</div>}>
+      <LoginForm />
+    </Suspense>
   );
 }

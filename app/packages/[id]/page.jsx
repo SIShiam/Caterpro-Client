@@ -49,15 +49,37 @@ export default function Details() {
         </h2>
         <div className="divide-y divide-ink/10">
           {p.menu?.map(m => (
-            <div key={m.name} className="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <div>
-                <b className="font-head text-base uppercase">{m.name}</b>
-                <p className="text-sm text-ink/75 mt-1">{m.description}</p>
+            <div key={m.name} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-3">
+                {m.image && <img src={m.image} alt={m.name} className="w-14 h-14 object-cover border border-ink/10 shrink-0" />}
+                <div>
+                  <b className="font-head text-base uppercase">{m.name}</b>
+                  <p className="text-sm text-ink/75 mt-1">{m.description}</p>
+                </div>
               </div>
               <span className="text-xs font-semibold uppercase tracking-wider text-olive shrink-0">{m.category}</span>
             </div>
           ))}
         </div>
+
+        {(p.additionalInfo || p.manager) && (
+          <div className="mt-8 bg-white border border-ink/15 p-5 space-y-3">
+            {p.additionalInfo && (
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-olive">Additional Information</p>
+                <p className="text-sm text-ink/80 mt-1">{p.additionalInfo}</p>
+              </div>
+            )}
+            {p.manager && (
+              <div className="pt-2 border-t border-ink/10">
+                <p className="text-xs font-bold uppercase tracking-wider text-olive">Catering Partner</p>
+                <p className="font-head font-bold text-base mt-1">{p.manager.businessName || p.manager.name}</p>
+                {p.manager.businessDescription && <p className="text-sm text-ink/75 mt-1">{p.manager.businessDescription}</p>}
+                {p.manager.address && <p className="text-xs text-ink/60 mt-1">{p.manager.address}</p>}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       <form onSubmit={book} className="space-y-4 border border-ink/15 border-t-4 border-t-flame bg-white p-6 sm:p-7 self-start lg:sticky lg:top-24">

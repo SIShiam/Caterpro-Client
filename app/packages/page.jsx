@@ -1,12 +1,14 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { api } from '@/lib/client';
 import MenuList from '../menu';
 
 const empty = { q: '', category: '', min: '', max: '', sort: '', page: 1 };
 
-export default function Packages() {
-  const [f, setF] = useState(empty);
+function PackagesContent() {
+  const params = useSearchParams();
+  const [f, setF] = useState(() => ({ ...empty, category: params.get('category') || '' }));
   const [data, setData] = useState();
   const [error, setError] = useState('');
 
@@ -68,5 +70,13 @@ export default function Packages() {
         </button>
       </div>
     </div>
+  );
+}
+
+export default function Packages() {
+  return (
+    <Suspense fallback={<div className="wrap py-12 text-ink/70">Loading packages…</div>}>
+      <PackagesContent />
+    </Suspense>
   );
 }
