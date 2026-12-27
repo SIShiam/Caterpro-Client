@@ -9,7 +9,7 @@ export default function AdminManagers() {
   const [list, setList] = useState();
 
   const load = () => api('/api/admin/users?role=manager').then(setList).catch(e => toast(e.message, 'error'));
-  useEffect(load, []);
+  useEffect(() => { load(); }, []);
 
   async function toggleActive(u) {
     const active = u.active === false;

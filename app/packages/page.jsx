@@ -2,9 +2,10 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { api } from '@/lib/client';
+import { CATEGORY_OPTIONS } from '@/lib/categories';
 import MenuList from '../menu';
 
-const empty = { q: '', category: '', min: '', max: '', sort: '', page: 1 };
+const empty = { q: '', category: '', min: '', max: '', minGuests: '', maxGuests: '', sort: '', page: 1 };
 
 function PackagesContent() {
   const params = useSearchParams();
@@ -30,20 +31,22 @@ function PackagesContent() {
   const field = k => ({ value: f[k], 'aria-label': k, onChange: e => setF({ ...f, [k]: e.target.value, page: 1 }) });
 
   return (
-    <div className="wrap pt-8 sm:pt-12">
+    <div className="fade-up wrap pt-8 sm:pt-12">
       <div className="border-b border-ink/15 pb-5 mb-6">
         <p className="text-xs font-bold uppercase tracking-widest text-flame">Explore Offerings</p>
         <h1 className="font-head text-3xl sm:text-5xl font-extrabold uppercase mt-1">Catering Packages</h1>
       </div>
 
-      <div className="bg-white border border-ink/15 p-4 sm:p-5 grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="motion-card bg-white border border-ink/15 p-4 sm:p-5 grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <input placeholder="Search by name" {...field('q')} />
         <select {...field('category')}>
           <option value="">All categories</option>
-          {['Wedding', 'Corporate', 'Birthday', 'Outdoor', 'Family'].map(c => <option key={c}>{c}</option>)}
+          {CATEGORY_OPTIONS.map(c => <option key={c}>{c}</option>)}
         </select>
         <input type="number" placeholder="Min price" {...field('min')} />
         <input type="number" placeholder="Max price" {...field('max')} />
+        <input type="number" min="1" placeholder="Minimum guests" {...field('minGuests')} />
+        <input type="number" min="1" placeholder="Maximum guests" {...field('maxGuests')} />
         <select {...field('sort')}>
           <option value="">Newest</option>
           <option value="low">Price: low to high</option>

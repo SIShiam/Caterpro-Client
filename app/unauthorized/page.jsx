@@ -11,6 +11,7 @@ export default function UnauthorizedPage() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link href="/" className="btn btn-flame">Go to homepage</Link>
         <Link href="/dashboard" className="btn btn-outline">My dashboard</Link>
+        <Link href="/admin/login" className="btn btn-outline">Admin sign in</Link>
       </div>
     </div>
   );

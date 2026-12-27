@@ -9,7 +9,7 @@ export default function ManagerBookingRequests() {
   const [list, setList] = useState();
 
   const load = () => api('/api/bookings').then(d => setList(d.filter(b => b.status === 'Pending'))).catch(e => toast(e.message, 'error'));
-  useEffect(load, []);
+  useEffect(() => { load(); }, []);
 
   async function decide(id, status) {
     if (status === 'Rejected' && !confirm('Reject this booking request?')) return;

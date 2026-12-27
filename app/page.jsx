@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/client';
+import { CATEGORY_DETAILS } from '@/lib/categories';
 import MenuList from './menu';
 
 function QualityBadge() {
@@ -29,14 +30,6 @@ const STEPS = [
   ['04', 'Enjoy & pay after', 'Host your wedding, corporate lunch, or gathering—then settle payment after.'],
 ];
 
-const CATEGORIES = [
-  ['Wedding', 'Grand holud buffets, walima feasts, and full banquet service.'],
-  ['Corporate', 'Punctual office lunch boxes, executive meetings, and seminars.'],
-  ['Birthday', 'Crowd-pleasing appetizers, live snacks, and celebration spreads.'],
-  ['Outdoor', 'Garden parties, picnics, and open-air event catering setups.'],
-  ['Family', 'Warm home-style platters for anniversaries and family dinners.'],
-];
-
 const BENEFITS = [
   ['Verified Catering Partners', 'Every catering business is reviewed for kitchen hygiene and reliability.'],
   ['Flexible Packages', 'Menus tailored for 25 to 500+ guests across five event categories.'],
@@ -59,9 +52,9 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative pt-8 sm:pt-12 lg:pt-16">
+      <section id="home" className="relative pt-8 sm:pt-12 lg:pt-16 scroll-mt-24">
         <div className="wrap">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 sm:pb-10">
+          <div className="hero-copy flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 sm:pb-10">
             <div>
               <h1 className="font-head text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase leading-[1.03] tracking-tight max-w-3xl">
                 Discover Culinary Excellence{' '}
@@ -72,12 +65,12 @@ export default function Home() {
               <p className="mt-4 text-base sm:text-lg text-ink/75 max-w-2xl">
                 Compare curated catering packages, lock in transparent per-person pricing, and pay only after your event is delivered.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="hero-actions mt-6 flex flex-wrap gap-3">
                 <Link href="/packages" className="btn btn-flame">Explore Catering Services</Link>
                 <Link href="/contact" className="btn btn-outline">Become a Catering Partner</Link>
               </div>
             </div>
-            <div className="self-start sm:self-center">
+            <div className="hero-badge self-start sm:self-center">
               <QualityBadge />
             </div>
           </div>
@@ -85,25 +78,20 @@ export default function Home() {
 
         <div className="relative">
           <div className="absolute inset-x-0 bottom-0 h-[42%] sm:h-[46%] bg-olive" aria-hidden="true" />
-          <div className="wrap relative pb-8 sm:pb-12">
-            <div className="relative overflow-hidden bg-ink/5 border border-ink/10 aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
+          <div className="hero-image-wrap relative pb-8 sm:pb-12">
+            <div className="hero-image-frame relative overflow-hidden bg-ink/5 border border-ink/10">
               <img
                 src="/hero-catering-v2.jpg"
                 alt="Curated gourmet catering platters and fresh salads on a light marble table"
-                className="w-full h-full object-cover object-center"
+                fetchPriority="high"
+                className="hero-image w-full h-full object-cover object-center"
               />
-              <Link
-                href="/packages"
-                className="btn btn-flame absolute bottom-4 right-4 sm:bottom-6 sm:right-6 text-xs sm:text-sm px-5 py-3 sm:px-7 sm:py-3.5 shadow-lg"
-              >
-                Explore Our Offerings
-              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="wrap pt-14 sm:pt-20">
+      <section className="fade-up wrap pt-14 sm:pt-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ink/15 pb-4 mb-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-flame">Curated Menus</p>
@@ -116,17 +104,17 @@ export default function Home() {
         {error ? <p role="alert" className="text-chili py-6">{error}</p> : <MenuList items={items} />}
       </section>
 
-      <section className="wrap pt-14 sm:pt-20">
+      <section className="fade-up wrap pt-14 sm:pt-20">
         <div className="border-b border-ink/15 pb-4 mb-8">
           <p className="text-xs font-bold uppercase tracking-widest text-olive">Browse By Occasion</p>
           <h2 className="font-head text-3xl sm:text-4xl font-extrabold uppercase mt-1">Popular Catering Categories</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {CATEGORIES.map(([cat, desc]) => (
+          {CATEGORY_DETAILS.map(([cat, desc]) => (
             <Link
               key={cat}
               href={`/packages?category=${encodeURIComponent(cat)}`}
-              className="bg-white border border-ink/15 p-5 hover:border-flame transition-colors flex flex-col justify-between gap-3"
+              className="category-card bg-white border border-ink/15 p-5 hover:border-flame flex flex-col justify-between gap-3"
             >
               <div>
                 <h3 className="font-head text-lg font-bold uppercase">{cat}</h3>
@@ -138,7 +126,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap pt-14 sm:pt-20">
+      <section className="fade-up wrap pt-14 sm:pt-20">
         <div className="border-b border-ink/15 pb-4 mb-8">
           <p className="text-xs font-bold uppercase tracking-widest text-olive">Simple Process</p>
           <h2 className="font-head text-3xl sm:text-4xl font-extrabold uppercase mt-1">How CaterPro Works</h2>
@@ -156,7 +144,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap pt-14 sm:pt-20">
+      <section className="fade-up wrap pt-14 sm:pt-20">
         <div className="border-b border-ink/15 pb-4 mb-8">
           <p className="text-xs font-bold uppercase tracking-widest text-flame">Platform Advantages</p>
           <h2 className="font-head text-3xl sm:text-4xl font-extrabold uppercase mt-1">Why Choose CaterPro?</h2>
@@ -172,7 +160,7 @@ export default function Home() {
       </section>
 
       {reviews.length > 0 && (
-        <section className="wrap pt-14 sm:pt-20">
+        <section className="fade-up wrap pt-14 sm:pt-20">
           <div className="border-b border-ink/15 pb-4 mb-8">
             <p className="text-xs font-bold uppercase tracking-widest text-olive">Verified Hosts</p>
             <h2 className="font-head text-3xl sm:text-4xl font-extrabold uppercase mt-1">Customer Testimonials</h2>
@@ -191,7 +179,7 @@ export default function Home() {
         </section>
       )}
 
-      <section className="wrap pt-14 sm:pt-20">
+      <section className="fade-up wrap pt-14 sm:pt-20">
         <div className="bg-olive text-white p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-xl">
             <p className="text-xs font-bold uppercase tracking-widest text-gold">For Catering Businesses</p>

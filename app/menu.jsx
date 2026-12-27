@@ -17,7 +17,7 @@ export default function MenuList({ items }) {
             <img
               src={p.image}
               alt={p.name}
-              className="w-full sm:w-28 h-44 sm:h-28 object-cover shrink-0 border border-ink/10"
+              className="w-full sm:w-36 h-48 sm:h-36 object-cover shrink-0 border border-ink/10"
             />
           )}
           <div className="flex-1 flex flex-col justify-between gap-4">
@@ -32,6 +32,11 @@ export default function MenuList({ items }) {
               </div>
               <h3 className="font-head text-xl font-bold uppercase mt-2.5">{p.name}</h3>
               <p className="text-sm text-ink/75 mt-1.5 leading-relaxed">{p.description}</p>
+              {p.menu?.length > 0 && (
+                <p className="text-xs text-ink/65 mt-2">
+                  Includes: {p.menu.slice(0, 4).map(item => item.name).join(' · ')}{p.menu.length > 4 ? ` + ${p.menu.length - 4} more` : ''}
+                </p>
+              )}
             </div>
 
             <div className="flex items-center justify-between gap-3 pt-3 border-t border-ink/10 text-sm">

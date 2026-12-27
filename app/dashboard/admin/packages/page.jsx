@@ -9,7 +9,7 @@ export default function AdminPackages() {
   const [list, setList] = useState();
 
   const load = () => api('/api/admin/packages').then(setList).catch(e => toast(e.message, 'error'));
-  useEffect(load, []);
+  useEffect(() => { load(); }, []);
 
   async function toggleHidden(p) {
     try {

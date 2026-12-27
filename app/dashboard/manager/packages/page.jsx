@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import DashboardShell from '@/components/DashboardShell';
 import { useToast } from '@/components/ToastProvider';
 import { api, taka } from '@/lib/client';
+import { CATEGORY_OPTIONS } from '@/lib/categories';
 
 const blankPkg = { name: '', category: 'Wedding', price: '', minGuests: '', image: '', description: '', additionalInfo: '', menu: [{ name: '', category: 'Main course', description: '', image: '' }] };
 
@@ -14,7 +15,7 @@ export default function ManagerPackages() {
   const [busy, setBusy] = useState(false);
 
   const load = () => api('/api/manager/packages').then(setList).catch(e => toast(e.message, 'error'));
-  useEffect(load, []);
+  useEffect(() => { load(); }, []);
 
   function updateMenu(idx, key, val) {
     setForm(f => ({
@@ -77,7 +78,7 @@ export default function ManagerPackages() {
           <label className="block text-sm font-medium">Package Name<input required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="mt-1" /></label>
           <label className="block text-sm font-medium">Category
             <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="mt-1">
-              {['Wedding', 'Corporate', 'Birthday', 'Outdoor', 'Family'].map(c => <option key={c}>{c}</option>)}
+              {CATEGORY_OPTIONS.map(c => <option key={c}>{c}</option>)}
             </select>
           </label>
           <label className="block text-sm font-medium">Price / Guest (BDT)<input type="number" min="1" required value={form.price} onChange={e => setForm({ ...form, price: e.target.value })} className="mt-1" /></label>

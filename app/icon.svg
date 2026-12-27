@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <circle cx="50" cy="50" r="46" fill="#f04e23" />
+  <defs>
+    <path id="badgeCircle" d="M 50,50 m -32,0 a 32,32 0 1,1 64,0 a 32,32 0 1,1 -64,0" />
+  </defs>
+  <text fill="#fff" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.4">
+    <textPath href="#badgeCircle">HIGH QUALITY • CATERPRO • </textPath>
+  </text>
+  <path d="M36 53h28a14 14 0 0 1-28 0Z" fill="#fff" />
+  <path d="M44 46c0-2 1.5-2.5 1.5-4.5M50 46c0-2 1.5-2.5 1.5-4.5M56 46c0-2 1.5-2.5 1.5-4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" />
+</svg>

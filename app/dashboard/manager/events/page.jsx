@@ -15,7 +15,7 @@ export default function ManagerEvents() {
       .then(d => setList(d.filter(b => ['Confirmed', 'Preparation', 'In Progress', 'Completed'].includes(b.status))))
       .catch(e => toast(e.message, 'error'));
 
-  useEffect(load, []);
+  useEffect(() => { load(); }, []);
 
   async function advance(id, status) {
     try {

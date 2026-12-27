@@ -56,7 +56,7 @@ const FAQS = [
 export default function AboutPage() {
   return (
     <>
-      <section className="pt-8 sm:pt-14 pb-12 border-b border-ink/15">
+      <section className="fade-up pt-8 sm:pt-14 pb-12 border-b border-ink/15">
         <div className="wrap grid gap-8 lg:grid-cols-[3fr_2fr] items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-flame">Our Story & Standards</p>
@@ -70,7 +70,7 @@ export default function AboutPage() {
               CaterPro was created to replace endless phone calls and unclear quotes with a single, transparent catering platform. Compare curated menus, book with clear per-person pricing, and follow your event from kitchen preparation to final service.
             </p>
           </div>
-          <div className="bg-olive text-white p-6 sm:p-8">
+          <div className="motion-card bg-olive text-white p-6 sm:p-8">
             <p className="text-xs font-bold uppercase tracking-widest text-gold">Our Promise</p>
             <p className="font-editorial italic text-2xl sm:text-3xl mt-2 leading-snug">
               “Freshly prepared food, punctual service staff, and zero hidden fees.”
@@ -82,7 +82,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white border-b border-ink/15">
+      <section className="fade-up bg-white border-b border-ink/15">
         <div className="wrap py-10 grid grid-cols-2 lg:grid-cols-4 gap-6">
           {STATS.map(([value, label]) => (
             <div key={label} className="border-l-2 border-flame pl-4">
@@ -93,7 +93,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="wrap pt-14 sm:pt-20">
+      <section className="fade-up wrap pt-14 sm:pt-20">
         <div className="border-b border-ink/15 pb-4 mb-8">
           <p className="text-xs font-bold uppercase tracking-widest text-olive">What We Cater</p>
           <h2 className="font-head text-3xl sm:text-4xl font-extrabold uppercase mt-1">Events & Offerings</h2>
@@ -113,7 +113,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="wrap pt-14 sm:pt-20">
+      <section className="fade-up wrap pt-14 sm:pt-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ink/15 pb-4 mb-8">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-flame">Verified Feedback</p>
@@ -140,14 +140,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="wrap pt-14 sm:pt-20">
+      <section className="fade-up wrap pt-14 sm:pt-20">
         <div className="border-b border-ink/15 pb-4 mb-8">
           <p className="text-xs font-bold uppercase tracking-widest text-olive">Everything You Need to Know</p>
           <h2 className="font-head text-3xl sm:text-4xl font-extrabold uppercase mt-1">Frequently Asked Questions</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {FAQS.map(([q, a]) => (
-            <div key={q} className="bg-white border border-ink/15 p-6">
+            <div key={q} className="motion-card bg-white border border-ink/15 p-6">
               <h3 className="font-head text-lg font-bold uppercase">{q}</h3>
               <p className="text-sm text-ink/75 mt-2 leading-relaxed">{a}</p>
             </div>

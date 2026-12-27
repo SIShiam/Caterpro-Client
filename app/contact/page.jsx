@@ -14,14 +14,14 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="wrap pt-8 sm:pt-12 pb-10">
+    <div className="fade-up wrap pt-8 sm:pt-12 pb-10">
       <div className="border-b border-ink/15 pb-5 mb-8">
         <p className="text-xs font-bold uppercase tracking-widest text-flame">Get In Touch</p>
         <h1 className="font-head text-3xl sm:text-5xl font-extrabold uppercase mt-1">Contact Us</h1>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[2fr_3fr]">
-        <div className="bg-olive text-white p-6 sm:p-8 space-y-6 self-start">
+        <div className="motion-card bg-olive text-white p-6 sm:p-8 space-y-6 self-start">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-gold">CaterPro Support</p>
             <h2 className="font-head text-2xl font-bold uppercase mt-1">We Are Here to Help</h2>
@@ -37,7 +37,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <form onSubmit={submit} className="bg-white border border-ink/15 border-t-4 border-t-flame p-6 sm:p-8 space-y-4">
+        <form onSubmit={submit} className="motion-card bg-white border border-ink/15 border-t-4 border-t-flame p-6 sm:p-8 space-y-4">
           <h2 className="font-head text-2xl font-bold uppercase">Send a Message</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm font-medium">

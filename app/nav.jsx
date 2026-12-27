@@ -30,29 +30,29 @@ export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const linkClass = href =>
-    `text-sm transition-colors ${pathname === href ? 'font-bold text-ink' : 'font-medium text-ink/75 hover:text-ink'}`;
+    `nav-link text-sm transition-colors ${pathname === href ? 'is-current font-bold text-ink' : 'font-medium text-ink/75 hover:text-ink'}`;
 
   const role = data?.user?.role || 'customer';
   const dashHref = role === 'admin' ? '/dashboard/admin' : role === 'manager' ? '/dashboard/manager' : '/dashboard/customer';
 
   return (
-    <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-ink/15">
+    <header className="site-header sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-ink/15">
       <nav className="wrap flex items-center justify-between h-16 sm:h-20">
-        <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-1.5 font-head text-xl sm:text-2xl font-extrabold tracking-tight uppercase">
+        <Link href="/#home" aria-label="CaterPro home" onClick={() => { setOpen(false); setMenuOpen(false); }} className="brand-link flex items-center gap-1.5 font-head text-xl sm:text-2xl font-extrabold tracking-tight uppercase">
           <span>CATER</span>
-          <ClocheIcon className="w-6 h-6 -mx-0.5 text-ink" />
+          <ClocheIcon className="brand-cloche w-6 h-6 -mx-0.5 text-ink" />
           <span>PRO</span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-7">
-          <Link href="/" className={linkClass('/')}>Home</Link>
-          <Link href="/packages" className={linkClass('/packages')}>Catering Services</Link>
-          <Link href="/about" className={linkClass('/about')}>About Us</Link>
-          <Link href="/contact" className={linkClass('/contact')}>Contact</Link>
+        <div className="hidden lg:flex items-center gap-7">
+          <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} className={linkClass('/')}>Home</Link>
+          <Link href="/packages" aria-current={pathname.startsWith('/packages') ? 'page' : undefined} className={linkClass('/packages')}>Catering Services</Link>
+          <Link href="/about" aria-current={pathname === '/about' ? 'page' : undefined} className={linkClass('/about')}>About Us</Link>
+          <Link href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined} className={linkClass('/contact')}>Contact</Link>
           {data && <Link href={dashHref} className={linkClass(dashHref)}>Dashboard</Link>}
         </div>
 
-        <div className="hidden md:flex items-center gap-2.5 relative">
+        <div className="hidden lg:flex items-center gap-2.5 relative">
           {data ? (
             <div className="relative">
               <button
@@ -108,7 +108,7 @@ export default function Nav() {
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen(v => !v)}
-          className="md:hidden p-2 border border-ink/25 text-ink"
+          className="lg:hidden p-2 border border-ink/25 text-ink"
         >
           <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">
             {open ? <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /> : <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />}
@@ -117,7 +117,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <div className="md:hidden border-t border-ink/15 bg-cream px-5 py-4 flex flex-col gap-3">
+        <div className="mobile-nav-panel lg:hidden border-t border-ink/15 bg-cream px-5 py-4 flex flex-col gap-3">
           <Link href="/" onClick={() => setOpen(false)} className={`${linkClass('/')} py-1`}>Home</Link>
           <Link href="/packages" onClick={() => setOpen(false)} className={`${linkClass('/packages')} py-1`}>Catering Services</Link>
           <Link href="/about" onClick={() => setOpen(false)} className={`${linkClass('/about')} py-1`}>About Us</Link>

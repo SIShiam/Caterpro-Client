@@ -10,7 +10,7 @@ export default function AdminCategories() {
   const [form, setForm] = useState({ name: '', description: '', image: '' });
 
   const load = () => api('/api/categories').then(setList).catch(e => toast(e.message, 'error'));
-  useEffect(load, []);
+  useEffect(() => { load(); }, []);
 
   async function add(e) {
     e.preventDefault();

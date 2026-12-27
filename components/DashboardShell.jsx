@@ -35,6 +35,23 @@ export default function DashboardShell({ role, title, subtitle, children }) {
   const pathname = usePathname();
   const { data, isPending } = authClient.useSession();
   const [navOpen, setNavOpen] = useState(false);
+  const [fullWindow, setFullWindow] = useState(false);
+
+  useEffect(() => {
+    function updateWindowMode() {
+      const screenWidth = window.screen.availWidth;
+      const screenHeight = window.screen.availHeight;
+      const fillsScreen = window.outerWidth >= screenWidth - 48 && window.outerHeight >= screenHeight - 120;
+      setFullWindow(Boolean(document.fullscreenElement) || fillsScreen);
+    }
+    updateWindowMode();
+    window.addEventListener('resize', updateWindowMode);
+    document.addEventListener('fullscreenchange', updateWindowMode);
+    return () => {
+      window.removeEventListener('resize', updateWindowMode);
+      document.removeEventListener('fullscreenchange', updateWindowMode);
+    };
+  }, []);
 
   useEffect(() => {
     if (isPending) return;
@@ -59,7 +76,7 @@ export default function DashboardShell({ role, title, subtitle, children }) {
     <div className="wrap py-8 sm:py-10">
       <div className="grid gap-8 lg:grid-cols-[240px_1fr] items-start">
         <aside className="bg-white border border-ink/15 p-5 lg:sticky lg:top-24">
-          <div className="flex items-center justify-between lg:block pb-4 border-b border-ink/10">
+          <div className="flex items-center justify-between pb-4 border-b border-ink/10">
             <div className="flex items-center gap-3">
               {data.user.image ? (
                 <img src={data.user.image} alt={data.user.name} className="w-10 h-10 rounded-full object-cover border border-ink/15" />
@@ -73,16 +90,18 @@ export default function DashboardShell({ role, title, subtitle, children }) {
                 <p className="text-[11px] font-bold uppercase tracking-wider text-flame">{data.user.role}</p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setNavOpen(v => !v)}
-              className="lg:hidden btn btn-outline px-3 py-1.5 text-xs"
-            >
-              {navOpen ? 'Hide' : 'Menu'}
-            </button>
+            {!fullWindow && (
+              <button
+                type="button"
+                onClick={() => setNavOpen(v => !v)}
+                className="btn btn-outline px-3 py-1.5 text-xs"
+              >
+                {navOpen ? 'Hide' : 'Menu'}
+              </button>
+            )}
           </div>
 
-          <nav className={`${navOpen ? 'flex' : 'hidden'} lg:flex flex-col gap-1 pt-4`}>
+          <nav className={`${navOpen || fullWindow ? 'flex' : 'hidden'} flex-col gap-1 pt-4`}>
             {navItems.map(([label, href]) => {
               const active = pathname === href;
               return (
@@ -99,6 +118,15 @@ export default function DashboardShell({ role, title, subtitle, children }) {
               );
             })}
           </nav>
+          {role === 'admin' && (
+            <button
+              type="button"
+              onClick={() => authClient.signOut({ fetchOptions: { onSuccess: () => location.assign('/admin/login') } })}
+              className="mt-4 w-full border-t border-ink/10 pt-4 text-left px-3 text-sm font-semibold text-ink/70 hover:text-flame cursor-pointer"
+            >
+              Sign out of admin portal
+            </button>
+          )}
         </aside>
 
         <section className="min-w-0 space-y-6">

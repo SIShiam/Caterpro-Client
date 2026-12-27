@@ -15,7 +15,7 @@ export default function CustomerBookings() {
     api('/api/payments').then(d => setPayments(d.transactions || [])).catch(() => {});
   };
 
-  useEffect(load, []);
+  useEffect(() => { load(); }, []);
 
   async function cancelBooking(id) {
     if (!confirm('Cancel this pending booking request?')) return;

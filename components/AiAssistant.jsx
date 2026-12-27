@@ -8,6 +8,8 @@ const QUICK_PROMPTS = [
   'How does payment after completion work?',
 ];
 
+const GREETING_REPLY = 'Hello. Welcome to CaterPro. How may I assist you with catering packages, event planning, or a booking today?';
+
 export default function AiAssistant() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
@@ -21,6 +23,10 @@ export default function AiAssistant() {
     if (!q || busy) return;
     setInput('');
     setMessages(m => [...m, { role: 'user', text: q }]);
+    if (/^(hello|hi|hey)(?: there)?[!.,?\s]*$/i.test(q)) {
+      setMessages(m => [...m, { role: 'assistant', text: GREETING_REPLY }]);
+      return;
+    }
     setBusy(true);
     try {
       const data = await api('/api/ai/chat', { method: 'POST', body: JSON.stringify({ message: q }) });

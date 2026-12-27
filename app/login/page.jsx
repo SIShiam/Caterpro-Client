@@ -31,7 +31,7 @@ function LoginForm() {
 
   return (
     <div className="wrap py-10 sm:py-16">
-      <form onSubmit={submit} className="mx-auto max-w-md bg-white border border-ink/15 border-t-4 border-t-flame p-6 sm:p-8 space-y-4">
+      <form onSubmit={submit} className="fade-up motion-card mx-auto max-w-md bg-white border border-ink/15 border-t-4 border-t-flame p-6 sm:p-8 space-y-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-olive">CaterPro Account</p>
           <h1 className="font-head text-3xl font-extrabold uppercase mt-1">{isNew ? 'Create Account' : 'Log In'}</h1>
@@ -104,6 +104,7 @@ function LoginForm() {
           <button type="button" className="text-sm underline underline-offset-4 hover:text-flame cursor-pointer" onClick={() => setNew(!isNew)}>
             {isNew ? 'I already have an account' : 'Create a new account'}
           </button>
+          {!isNew && <p className="text-xs text-ink/60 mt-3"><a href="/admin/login" className="underline underline-offset-4 hover:text-flame">Administrator sign in</a></p>}
         </div>
       </form>
     </div>
