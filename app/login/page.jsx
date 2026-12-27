@@ -35,9 +35,22 @@ function LoginForm() {
     setError('');
     try {
       const result = await authClient.signIn.social({ provider: 'google', callbackURL: '/dashboard' });
-      if (result?.error) throw new Error(result.error.message || 'Google sign-in could not start.');
+      if (result?.error) {
+        const authError = result.error;
+        const detail = authError.error?.message
+          || authError.error?.code
+          || authError.message
+          || authError.statusText
+          || (authError.status ? `HTTP ${authError.status}` : 'No response from the auth service');
+        throw new Error(`Google sign-in failed: ${detail}`);
+      }
     } catch (err) {
-      setError(err.message || 'Google sign-in could not start. Please try again.');
+      const detail = err?.error?.message
+        || err?.error?.code
+        || err?.message
+        || err?.statusText
+        || 'No response from the auth service';
+      setError(`Google sign-in failed: ${detail}`);
       setBusy(false);
     }
   }
