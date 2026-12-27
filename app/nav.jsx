@@ -28,6 +28,19 @@ export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  async function logOut() {
+    setLoggingOut(true);
+    try {
+      const result = await authClient.signOut();
+      if (result.error) throw new Error(result.error.message || 'Sign out failed.');
+      location.assign('/');
+    } catch {
+      setLoggingOut(false);
+      window.alert('Could not sign out right now. Please check your connection and try again.');
+    }
+  }
 
   const linkClass = href =>
     `nav-link text-sm transition-colors ${pathname === href ? 'is-current font-bold text-ink' : 'font-medium text-ink/75 hover:text-ink'}`;
@@ -79,13 +92,11 @@ export default function Nav() {
                   </Link>
                   <button
                     type="button"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      authClient.signOut({ fetchOptions: { onSuccess: () => location.assign('/') } });
-                    }}
+                    onClick={() => { setMenuOpen(false); logOut(); }}
+                    disabled={loggingOut}
                     className="w-full text-left px-4 py-2 text-sm text-chili hover:bg-cream cursor-pointer border-t border-ink/10"
                   >
-                    Log out
+                    {loggingOut ? 'Signing out…' : 'Log out'}
                   </button>
                 </div>
               )}
@@ -126,14 +137,12 @@ export default function Nav() {
           <div className="pt-2 border-t border-ink/10 flex flex-col gap-2">
             {data ? (
               <button
-                onClick={() => {
-                  setOpen(false);
-                  authClient.signOut({ fetchOptions: { onSuccess: () => location.assign('/') } });
-                }}
+                onClick={() => { setOpen(false); logOut(); }}
+                disabled={loggingOut}
                 className="btn-outline w-full py-2.5 text-sm font-semibold inline-flex items-center justify-center gap-2"
               >
                 <BowlIcon />
-                <span>Log out</span>
+                <span>{loggingOut ? 'Signing out…' : 'Log out'}</span>
               </button>
             ) : (
               <>

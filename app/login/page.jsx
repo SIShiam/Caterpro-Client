@@ -20,12 +20,25 @@ function LoginForm() {
     setError('');
     const v = Object.fromEntries(new FormData(e.target));
     if (!v.image) delete v.image;
-    const { error } = isNew ? await authClient.signUp.email(v) : await authClient.signIn.email(v);
-    if (error) {
-      setError(error.message);
-      setBusy(false);
-    } else {
+    try {
+      const result = isNew ? await authClient.signUp.email(v) : await authClient.signIn.email(v);
+      if (result.error) throw new Error(result.error.message || 'Unable to sign in. Please check your details.');
       location.assign('/dashboard');
+    } catch (err) {
+      setError(err.message || 'Unable to reach the sign-in service. Please try again.');
+      setBusy(false);
+    }
+  }
+
+  async function continueWithGoogle() {
+    setBusy(true);
+    setError('');
+    try {
+      const result = await authClient.signIn.social({ provider: 'google', callbackURL: '/dashboard' });
+      if (result?.error) throw new Error(result.error.message || 'Google sign-in could not start.');
+    } catch (err) {
+      setError(err.message || 'Google sign-in could not start. Please try again.');
+      setBusy(false);
     }
   }
 
@@ -95,7 +108,8 @@ function LoginForm() {
         <button
           type="button"
           className="btn btn-outline w-full py-3"
-          onClick={() => authClient.signIn.social({ provider: 'google', callbackURL: '/dashboard' })}
+          onClick={continueWithGoogle}
+          disabled={busy}
         >
           Continue with Google
         </button>

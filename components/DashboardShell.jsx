@@ -36,6 +36,19 @@ export default function DashboardShell({ role, title, subtitle, children }) {
   const { data, isPending } = authClient.useSession();
   const [navOpen, setNavOpen] = useState(false);
   const [fullWindow, setFullWindow] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+
+  async function signOutAdmin() {
+    setSigningOut(true);
+    try {
+      const result = await authClient.signOut();
+      if (result.error) throw new Error(result.error.message || 'Sign out failed.');
+      location.assign('/admin/login');
+    } catch {
+      setSigningOut(false);
+      window.alert('Could not sign out right now. Please check your connection and try again.');
+    }
+  }
 
   useEffect(() => {
     function updateWindowMode() {
@@ -121,10 +134,11 @@ export default function DashboardShell({ role, title, subtitle, children }) {
           {role === 'admin' && (
             <button
               type="button"
-              onClick={() => authClient.signOut({ fetchOptions: { onSuccess: () => location.assign('/admin/login') } })}
+              onClick={signOutAdmin}
+              disabled={signingOut}
               className="mt-4 w-full border-t border-ink/10 pt-4 text-left px-3 text-sm font-semibold text-ink/70 hover:text-flame cursor-pointer"
             >
-              Sign out of admin portal
+              {signingOut ? 'Signing out…' : 'Sign out of admin portal'}
             </button>
           )}
         </aside>
